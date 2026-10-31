@@ -1,6 +1,6 @@
 {
   "name": "com.itkamianets.3d-unity-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "Unity UI",
   "description": "Small helpers for building a game's screens in code with plain uGUI: panels, labels, bars, buttons, and an event system wired to 3d-unity-input. No styling system, no layouts beyond anchors, no game screens.",
   "unity": "6000.6",

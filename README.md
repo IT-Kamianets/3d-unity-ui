@@ -17,7 +17,7 @@ The game decides what its screens say and when they show. This package has no st
 
 ### Status
 
-v0.1: `UiBuilder`. Used by Temnorid Dungeons, Conquest and Arena.
+v0.1.1: `UiBuilder`, `UiShapes`, `LineDrawer`. Used by every Temnorid game with screens built in code (Arena, Caravan Guard, Conquest, Craft, Detective, Dungeons, Escape, Hippodrome, Legends and Master).
 
 ### Roadmap
 
