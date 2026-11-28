@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using ITKamianets.Engine.Input;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -145,8 +146,11 @@ namespace ITKamianets.Engine.UI
 		/// <summary>Minutes and seconds with a tenth, for example <c>1:05.3</c>.</summary>
 		public static string FormatTime(float seconds)
 		{
-			var minutes = (int)(seconds / 60f);
-			return $"{minutes}:{seconds - minutes * 60f:00.0}";
+			// Rounded to tenths first, so 59.96 s is "1:00.0" and never "0:60.0"; the same on every language setting.
+			var tenths = (long)Math.Round(Math.Max(0f, seconds) * 10.0, MidpointRounding.AwayFromZero);
+			var minutes = tenths / 600;
+			var rest = tenths % 600;
+			return minutes.ToString(CultureInfo.InvariantCulture) + ":" + (rest / 10).ToString("00", CultureInfo.InvariantCulture) + "." + (rest % 10).ToString(CultureInfo.InvariantCulture);
 		}
 	}
 }

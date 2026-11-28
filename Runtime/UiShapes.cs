@@ -7,8 +7,21 @@ namespace ITKamianets.Engine.UI
 	/// <summary>Small drawing helpers for screens: a runtime circle sprite, a rectangle's place on the screen, and quitting.</summary>
 	public static class UiShapes
 	{
-		/// <summary>A white disc or ring sprite (128 px), made at run time so no image file is needed. Tint it with the Image colour.</summary>
+		static Sprite _filledCircle;
+		static Sprite _ringCircle;
+
+		/// <summary>A white disc or ring sprite (128 px), made at run time so no image file is needed, once and shared. Tint it with the Image colour.</summary>
 		public static Sprite Circle(bool filled)
+		{
+			var cached = filled ? _filledCircle : _ringCircle;
+			if (cached != null) return cached;
+			var made = MakeCircle(filled);
+			if (filled) _filledCircle = made;
+			else _ringCircle = made;
+			return made;
+		}
+
+		static Sprite MakeCircle(bool filled)
 		{
 			const int size = 128;
 			var texture = new Texture2D(size, size, TextureFormat.RGBA32, false) { filterMode = FilterMode.Bilinear };
@@ -21,7 +34,9 @@ namespace ITKamianets.Engine.UI
 					texture.SetPixel(x, y, new Color(1f, 1f, 1f, a));
 				}
 			texture.Apply();
-			return Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+			var sprite = Sprite.Create(texture, new Rect(0, 0, size, size), new Vector2(0.5f, 0.5f));
+			sprite.name = filled ? "Circle" : "Ring";
+			return sprite;
 		}
 
 		/// <summary>Where a rectangle is on the screen, in pixels (for an overlay canvas); tests use it to drive a real mouse across a panel.</summary>
