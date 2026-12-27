@@ -3,7 +3,7 @@
   "version": "0.2.0",
   "displayName": "Unity UI",
   "description": "Small helpers for building a game's screens in code with plain uGUI: panels, labels, bars, buttons, and an event system wired to 3d-unity-input. No styling system, no layouts beyond anchors, no game screens.",
-  "unity": "6000.6",
+  "unity": "6000.7",
   "dependencies": {
     "com.unity.ugui": "2.6.0",
     "com.unity.inputsystem": "1.20.0",

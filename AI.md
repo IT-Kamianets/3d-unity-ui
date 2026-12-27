@@ -4,7 +4,7 @@
 Engine: panels, labels, bars, buttons and an event system wired to `3d-unity-input`. No styling system, no layouts
 beyond anchors, no game screens. It depends on `3d-unity-input` (`com.itkamianets.3d-unity-input`),
 `com.unity.ugui` and `com.unity.inputsystem` (declared in `package.json`). Namespace and assembly
-`ITKamianets.Engine.UI` (Runtime); edit-mode tests in `ITKamianets.Engine.UI.Tests`. Unity 6000.6. Version in
+`ITKamianets.Engine.UI` (Runtime); edit-mode tests in `ITKamianets.Engine.UI.Tests`. Unity 6000.7. Version in
 `package.json`.
 
 ## Public API by file
@@ -43,7 +43,7 @@ beyond anchors, no game screens. It depends on `3d-unity-input` (`com.itkamianet
 
 CI does not run Unity (no license): C# is not compiled and `Tests/` do not run there. CI checks the changeset,
 `package.json`, the `.meta` pairs and the release step. Compile and run the Test Runner (EditMode and PlayMode)
-in Unity 6000.6 before opening a pull request and say so in it.
+in Unity 6000.7 before opening a pull request and say so in it.
 
 ## Releasing
 
