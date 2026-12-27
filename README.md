@@ -20,7 +20,7 @@ or add it to `Packages/manifest.json` of the game (pin a tag, never a branch):
 }
 ```
 
-The versions are the tags `v0.2.0`, `v<next>` and so on, listed on the [releases page](https://github.com/IT-Kamianets/3d-unity-ui/releases) with their changelog. Unity needs 6000.6 or newer. It depends on `com.itkamianets.3d-unity-input` (see `package.json`): Unity does not resolve a git URL dependency of a git URL package, so add `3d-unity-input` to `Packages/manifest.json` of the game too, at the engine release that matches.
+The versions are the tags `v0.2.0`, `v<next>` and so on, listed on the [releases page](https://github.com/IT-Kamianets/3d-unity-ui/releases) with their changelog. Unity needs 6000.7 or newer. It depends on `com.itkamianets.3d-unity-input` (see `package.json`): Unity does not resolve a git URL dependency of a git URL package, so add `3d-unity-input` to `Packages/manifest.json` of the game too, at the engine release that matches.
 
 ### Logic
 
